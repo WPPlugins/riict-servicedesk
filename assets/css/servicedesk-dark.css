@@ -1,0 +1,719 @@
+/**
+ * RIICT Servicedesk - Dark Mode
+ * ============================
+ * Wird nur geladen, wenn das Plugin aktiv ist. Die Umschaltung erfolgt über
+ * data-riict-servicedesk-theme="dark" am <html>-Element (siehe servicedesk.js).
+ */
+
+html[data-riict-servicedesk-theme="dark"] {
+    color-scheme: dark;
+
+    --riict-servicedesk-primary: #7a5728;
+    --riict-servicedesk-primary-hover: #95703c;
+    --riict-servicedesk-accent: #e8c88f;
+    --riict-servicedesk-border: #3a434f;
+    --riict-servicedesk-muted: #9aa5b1;
+    --riict-servicedesk-surface: #1c222b;
+    --riict-servicedesk-surface-alt: #252d38;
+    --riict-servicedesk-text: #e5e8ec;
+    --riict-servicedesk-bg: #12161c;
+    --riict-servicedesk-input-bg: #1a2028;
+}
+
+/* Die Ansichten bekommen einen eigenen dunklen Grund; die restliche Seite
+   bleibt unverändert. */
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-form-wrapper,
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-single,
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-list,
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-admin-app,
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-catalog,
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-catalog-form,
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-calendar,
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-approval-list,
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report,
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-doc {
+    background: var(--riict-servicedesk-bg);
+    color: var(--riict-servicedesk-text);
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-page input[type="text"],
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-page input[type="email"],
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-page input[type="date"],
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-page input[type="number"],
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-page select,
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-page textarea,
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-page .riict-servicedesk-plain-editor {
+    background: var(--riict-servicedesk-input-bg);
+    color: var(--riict-servicedesk-text);
+    border-color: var(--riict-servicedesk-border);
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-required {
+    color: #ecacac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-badge-ticket {
+    color: #fff;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-badge-post {
+    background: #1c222b;
+    color: #c7ccd1;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-tag {
+    background: #1c222b;
+    color: #c2cad6;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-neu {
+    background: #1b2f3c;
+    color: #acd5ec;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-in-bearbeitung {
+    background: #3c351b;
+    color: #ecc4ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-warten {
+    background: #2b1b3c;
+    color: #c4acec;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-geloest {
+    background: #1b3c26;
+    color: #acecc4;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-geschlossen {
+    background: #1c222b;
+    color: #c5cbd3;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-archiviert {
+    background: #1c222b;
+    color: #c7cad1;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-priority {
+    background: #1c222b;
+    color: #c2cad6;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-priority-niedrig {
+    background: #1b3c26;
+    color: #acecc4;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-priority-normal {
+    background: #1b2f3c;
+    color: #acd5ec;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-priority-hoch {
+    background: #3c351b;
+    color: #ecc4ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-priority-kritisch {
+    background: #3c1b1b;
+    color: #ecacac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-pagination .page-numbers.current {
+    color: #fff;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-form-wrapper {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-form-message.success {
+    background: #1b3c26;
+    color: #acecc4;
+    border: 1px solid #396a4b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-form-message.error {
+    background: #3c1b1b;
+    color: #ecacac;
+    border: 1px solid #6a3939;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-internal-notes {
+    background: #3c351b;
+    border: 1px solid #6a6039;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-history-type {
+    background: #1c222b;
+    color: #c5cbd3;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-history-reply .riict-servicedesk-history-type {
+    background: #1b2f3c;
+    color: #acd5ec;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-history-note .riict-servicedesk-history-type {
+    background: #3c351b;
+    color: #ecc4ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-history-note {
+    background: #3c351b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-btn-primary, html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-actions button, html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-filter-form button[type="submit"] {
+    color: #fff;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-btn-primary:hover, html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-actions button:hover, html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-filter-form button[type="submit"]:hover {
+    color: #fff;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-btn-secondary {
+    background: #1c222b;
+    border: 1px solid #48505c;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-btn-secondary:hover {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-quick-edit {
+    border: 1px solid #4f5054;
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-quick-edit summary {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-form-row input[type="text"], html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-form-row input[type="email"], html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-form-row input[type="date"], html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-form-row select, html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-form-row textarea, html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-form-wrapper input[type="text"], html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-form-wrapper input[type="email"], html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-form-wrapper select, html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-form-wrapper textarea {
+    border: 1px solid #48505c;
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-form-row textarea, html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-plain-editor {
+    border: 1px solid #48505c;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-alert-success {
+    background: #1b3c26;
+    color: #acecc4;
+    border: 1px solid #396a4b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-alert-error {
+    background: #3c1b1b;
+    color: #ecacac;
+    border: 1px solid #6a3939;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-locked {
+    background: #3c1b1b;
+    color: #ecacac;
+    border: 1px solid #6a3939;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-filter-field select {
+    border: 1px solid #48505c;
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-single .fpb-app, html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-ticket-form-wrapper .fpb-app {
+    --fpb-accent: #ecd3ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-fpb-content .fpb-w-button {
+    color: #fff;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-fpb-content .fpb-w-divider {
+    border-top: 2px solid #48505c;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-fpb-content .fpb-w-group-text {
+    color: #c9cbcf;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-fpb-content .fpb-w-yesno[data-value="ja"] {
+    background: #1b3c24;
+    color: #adebbf;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-fpb-content .fpb-w-yesno[data-value="nein"] {
+    background: #3c1b1c;
+    color: #ecacb3;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-attachment {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-attachment-del {
+    color: #c1c5cb;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-attachment-del:hover {
+    color: #ecacac;
+    background: #3c1b1b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-upload-row input[type="file"] {
+    border: 1px dashed #49505a;
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-upload-error {
+    color: #ecacac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-admin-tab.is-active {
+    background: #1c222b;
+    border-bottom: 1px solid #525252;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-admin-field input[type="text"], html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-admin-field input[type="email"], html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-admin-field input[type="password"], html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-admin-field input[type="number"], html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-admin-field select {
+    border: 1px solid #48505c;
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-admin-search input {
+    border: 1px solid #48505c;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-term-list li {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-term-locked .dashicons {
+    color: #c1c5cb;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-term-add input {
+    border: 1px solid #48505c;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-diagnostics li {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-diagnostics .is-ok .dashicons {
+    color: #adebbf;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-diagnostics .is-warn .dashicons {
+    color: #ecc8ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-diagnostics li.is-warn {
+    background: #3c351b;
+    border-color: #6a6039;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-type-incident {
+    background: #3c1b1b;
+    color: #ecacac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-type-request {
+    background: #1b2f3c;
+    color: #acd5ec;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-type-change {
+    background: #211b3c;
+    color: #c5acec;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-genehmigung {
+    background: #3c351b;
+    color: #ecc4ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-genehmigt {
+    background: #1b3c26;
+    color: #acecc4;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-abgelehnt {
+    background: #3c1b1b;
+    color: #ecacac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-in-umsetzung {
+    background: #1b2f3c;
+    color: #acd5ec;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-erledigt {
+    background: #1b3c26;
+    color: #acecc4;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-entwurf {
+    background: #1c222b;
+    color: #c5cbd3;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-bewertung {
+    background: #2b1b3c;
+    color: #c4acec;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-geplant {
+    background: #1b223c;
+    color: #b4b0e8;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-zurueckgerollt {
+    background: #3c2e1b;
+    color: #ecbcac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-review {
+    background: #2b1b3c;
+    color: #c4acec;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-abgeschlossen {
+    background: #1b3c26;
+    color: #adebc6;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-approval-pending {
+    border-left-color: #6a5339;
+    background: #3c351b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-approval-approved {
+    border-left-color: #2eb861;
+    background: #1b3c25;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-approval-rejected {
+    border-left-color: #6a3939;
+    background: #3c1b1b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-btn-danger {
+    background: #b91c1c;
+    color: #fff;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-btn-danger:hover {
+    background: #991b1b;
+    color: #fff;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-alert-info {
+    background: #1b2f3c;
+    color: #acd6ec;
+    border: 1px solid #395a6a;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-alert-warn {
+    background: #3c351b;
+    color: #ecc4ac;
+    border: 1px solid #6a6039;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-catalog-card {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-catalog-flag {
+    color: #ecc4ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-risk-niedrig {
+    background: #1b3c26;
+    color: #acecc4;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-risk-mittel {
+    background: #3c351b;
+    color: #ecc4ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-risk-hoch {
+    background: #3c1b1b;
+    color: #ecacac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-change-plan {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-calendar-cell {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-calendar-cell.is-frozen {
+    background: repeating-linear-gradient(
+        45deg,
+        #1c222b,
+        #1c222b 6px,
+        #3c1b1b 6px,
+        #3c1b1b 12px
+    );
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-calendar-daynum .dashicons {
+    color: #ecacac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-calendar-event {
+    background: #1c222b;
+    color: #becada;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-calendar-event.riict-servicedesk-risk-niedrig {
+    background: #1b3c26;
+    border-left-color: #2eb861;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-calendar-event.riict-servicedesk-risk-mittel {
+    background: #3c351b;
+    border-left-color: #6a5339;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-calendar-event.riict-servicedesk-risk-hoch {
+    background: #3c1b1b;
+    border-left-color: #6a3939;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-freeze-list .dashicons {
+    color: #ecacac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-catalog-editor textarea {
+    border: 1px solid #48505c;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-field-row {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-table tr[data-riict-servicedesk-href]:hover {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-quick-edit summary:hover {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-doc-block {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-doc-block h3 code {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-doc-examples code {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-admin-app .widefat {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-admin-app .widefat.striped tbody tr:nth-child(even) {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-admin-app .notice {
+    background: #1b2f3c;
+    border: 1px solid #395a6a;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-admin-app code {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-type-problem .dashicons {
+    color: #c4acec;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-status-known-error {
+    background: #3c351b;
+    color: #ecc4ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-api-key {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-doc-code {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-setup-num {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-setup-steps li.is-active .riict-servicedesk-setup-num {
+    color: #fff;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-setup-steps li.is-done .riict-servicedesk-setup-num {
+    background: #1b3c27;
+    border-color: #396a4a;
+    color: #afe9c3;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-setup-panel {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-setup-ok {
+    color: #afe9c3;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-setup-warn {
+    color: #ecd2ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report {
+    --sd-report-line: #474e5c;
+    --sd-report-ink: #b8c5e0;
+    --sd-report-muted: #c7cad1;
+    --sd-report-blue: #acc0ec;
+    --sd-report-green: #acecd8;
+    --sd-report-amber: #ecceac;
+    --sd-report-red: #ecacac;
+    --sd-report-violet: #c4acec;
+    --sd-report-slate: #c2cad6;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-kicker {
+    color: #fff;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-range select {
+    border: 1px solid #48505c;
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-tile {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-tile-icon {
+    background: #1b293c;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-tile-label {
+    color: #c2cad6;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-tile-shift {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-tile-shift.is-up {
+    background: #1b3c26;
+    color: #acecc4;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-tile-shift.is-down {
+    background: #3c1b1b;
+    color: #ecacac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-tone-green .riict-servicedesk-report-tile-icon {
+    background: #1b3c2b;
+    color: #acecda;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-tone-amber .riict-servicedesk-report-tile-icon {
+    background: #3c351b;
+    color: #ecc8ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-tone-red .riict-servicedesk-report-tile-icon {
+    background: #3c1b1b;
+    color: #ecacac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-tone-violet .riict-servicedesk-report-tile-icon {
+    background: #211b3c;
+    color: #c5acec;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-tone-slate .riict-servicedesk-report-tile-icon {
+    background: #1e2939;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-insight {
+    background: linear-gradient(90deg, #3c351b, #1c222b);
+    border: 1px solid #6a6039;
+    border-left: 4px solid #6a5839;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-insight .dashicons {
+    color: #ecc8ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-insight p {
+    color: #ecc3ac;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-card {
+    background: #1c222b;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-chart {
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 46px,
+        #1c222b 46px,
+        #1c222b 47px
+    );
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-due-legend i.is-no-due {
+    background: #202a37;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-due-bar {
+    background: #1b2b3c;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-due-bar .is-no-due {
+    background: #202a37;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-bar-label {
+    color: #c2cad6;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-bar-track {
+    background: #1b2b3c;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-duration-track {
+    background: #1b2b3c;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-report-duration-card tr.is-total td {
+    background: #1b2b3c;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-doc {
+    color: #becada;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-doc tbody tr:nth-child(even) td {
+    background: #232334;
+}
+
+html[data-riict-servicedesk-theme="dark"] .riict-servicedesk-doc pre {
+    background: #1e293b;
+    color: #e2e8f0;
+}
